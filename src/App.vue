@@ -1,11 +1,22 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import GameBoard from './components/GameBoard.vue'
+import GameModeMenu from './components/GameModeMenu.vue'
 import GameStatus from './components/GameStatus.vue'
+import { getComputerMove } from './composables/useTicTacToeAI'
 import { useTicTacToe } from './composables/useTicTacToe'
+import type { GameMode } from './components/GameModeMenu.vue'
 
+type Mode = 'menu' | GameMode
+
+const mode = ref<Mode>('menu')
 const { board, currentPlayer, status, winningLine, play, reset } = useTicTacToe()
 const boardRef = ref<InstanceType<typeof GameBoard> | null>(null)
+
+function onSelectMode(selected: GameMode): void {
+  mode.value = selected
+  reset()
+}
 
 function onCellClick(index: number): void {
   play(index)
@@ -15,6 +26,25 @@ function onRestart(): void {
   reset()
   boardRef.value?.focusFirstCell()
 }
+
+function goToMenu(): void {
+  mode.value = 'menu'
+}
+
+// In vs-computer mode, play computer move after human (X) moves when it's O's turn
+watch(
+  [() => board.value, () => status.value, () => currentPlayer.value],
+  () => {
+    if (mode.value !== 'vs-computer' || status.value !== 'playing' || currentPlayer.value !== 'O') {
+      return
+    }
+    const computerIndex = getComputerMove([...board.value])
+    if (computerIndex >= 0) {
+      setTimeout(() => play(computerIndex), 300)
+    }
+  },
+  { flush: 'post' },
+)
 </script>
 
 <template>
@@ -53,27 +83,45 @@ function onRestart(): void {
           Tic Tac Toe
         </h1>
       </div>
-      <span
-        class="rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider text-amber-200/90 bg-amber-500/10 border border-amber-400/20"
-      >
-        X & O
-      </span>
+      <div class="flex items-center gap-3">
+        <button
+          v-if="mode !== 'menu'"
+          type="button"
+          class="rounded-full px-4 py-2 text-xs font-semibold text-slate-300 hover:text-slate-100 bg-slate-700/60 hover:bg-slate-600/60 border border-slate-500/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+          @click="goToMenu"
+        >
+          Back to menu
+        </button>
+        <span
+          class="rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider text-amber-200/90 bg-amber-500/10 border border-amber-400/20"
+        >
+          X & O
+        </span>
+      </div>
     </header>
 
-    <!-- Main game area -->
+    <!-- Main: menu or game -->
     <main
       class="relative z-10 flex-1 flex flex-col items-center justify-center gap-8 p-6 sm:p-8"
       role="main"
     >
-      <GameStatus :status="status" :current-player="currentPlayer" @restart="onRestart" />
-      <GameBoard
-        ref="boardRef"
-        :board="board"
-        :disabled="status !== 'playing'"
-        :winning-line="winningLine"
-        :is-draw="status === 'draw'"
-        @cell-click="onCellClick"
-      />
+      <GameModeMenu v-if="mode === 'menu'" @select-mode="onSelectMode" />
+      <template v-else>
+        <GameStatus
+          :status="status"
+          :current-player="currentPlayer"
+          :game-mode="mode"
+          @restart="onRestart"
+        />
+        <GameBoard
+          ref="boardRef"
+          :board="board"
+          :disabled="status !== 'playing' || (mode === 'vs-computer' && currentPlayer === 'O')"
+          :winning-line="winningLine"
+          :is-draw="status === 'draw'"
+          @cell-click="onCellClick"
+        />
+      </template>
     </main>
 
     <!-- Footer -->
@@ -81,7 +129,10 @@ function onRestart(): void {
       class="relative z-10 py-4 px-4 border-t border-white/5 text-center text-slate-500 text-sm"
       role="contentinfo"
     >
-      <p>Classic two-player game · X goes first · Built with Vue</p>
+      <p>
+        {{ mode === 'menu' ? 'Choose a mode to start' : 'X goes first' }}
+        · Built with Vue
+      </p>
       <p class="mt-1 text-slate-600">© {{ new Date().getFullYear() }}</p>
     </footer>
   </div>

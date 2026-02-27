@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type { GameStatus, Player } from '../composables/useTicTacToe'
+import type { GameMode } from './GameModeMenu.vue'
 
 defineProps<{
   status: GameStatus
   currentPlayer: Player
+  gameMode: GameMode
 }>()
 
 const emit = defineEmits<{
@@ -25,9 +27,17 @@ const emit = defineEmits<{
       ]"
     >
       <template v-if="status === 'playing'">
-        <span :class="currentPlayer === 'X' ? 'text-amber-400' : 'text-cyan-400'"
-          >Player {{ currentPlayer }}</span
-        >'s turn
+        <template v-if="gameMode === 'vs-computer'">
+          <span :class="currentPlayer === 'X' ? 'text-amber-400' : 'text-cyan-400'">
+            {{ currentPlayer === 'X' ? 'Your' : "Computer's" }}
+          </span>
+          turn
+        </template>
+        <template v-else>
+          <span :class="currentPlayer === 'X' ? 'text-amber-400' : 'text-cyan-400'"
+            >Player {{ currentPlayer }}</span
+          >'s turn
+        </template>
       </template>
       <template v-else-if="status === 'X'"> X wins! </template>
       <template v-else-if="status === 'O'"> O wins! </template>
