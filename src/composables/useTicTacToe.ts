@@ -23,30 +23,54 @@ export function useTicTacToe() {
       const va = board.value[a]
       const vb = board.value[b]
       const vc = board.value[c]
-      if (va && va === vb && vb === vc) return va as Player
+      if (va && va === vb && vb === vc) {
+        return va as Player
+      }
     }
-    if (board.value.every((cell) => cell !== '')) return 'draw'
+
+    if (
+      board.value.every((cell) => {
+        return cell !== ''
+      })
+    ) {
+      return 'draw'
+    }
+
     return null
   })
 
   const winningLine = computed<[number, number, number] | null>(() => {
-    if (!winner.value || winner.value === 'draw') return null
+    if (!winner.value || winner.value === 'draw') {
+      return null
+    }
+
     for (const line of LINES) {
       const [a, b, c] = line
       const v = board.value[a]
-      if (v && board.value[b] === v && board.value[c] === v) return line
+      if (v && board.value[b] === v && board.value[c] === v) {
+        return line
+      }
     }
+
     return null
   })
 
   const status = computed<GameStatus>(() => {
-    if (winner.value === 'draw') return 'draw'
-    if (winner.value) return winner.value
+    if (winner.value === 'draw') {
+      return 'draw'
+    }
+    if (winner.value) {
+      return winner.value
+    }
+
     return 'playing'
   })
 
   function play(index: number): void {
-    if (board.value[index] !== '' || status.value !== 'playing') return
+    if (board.value[index] !== '' || status.value !== 'playing') {
+      return
+    }
+    
     board.value[index] = currentPlayer.value
     currentPlayer.value = currentPlayer.value === 'X' ? 'O' : 'X'
   }

@@ -34,5 +34,12 @@ export default defineConfigWithVueTs(
 
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
+  {
+    rules: {
+      curly: ['error', 'all'],
+      'arrow-body-style': ['error', 'always'],
+    },
+  },
+
   skipFormatting,
 )
