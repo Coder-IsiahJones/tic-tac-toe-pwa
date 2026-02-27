@@ -8,8 +8,14 @@
   --surface: 30 41 59;
 }
 
+html {
+  /* Prevent pinch-zoom and double-tap zoom on tablets when app is installed */
+  touch-action: manipulation;
+}
+
 body {
   font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  touch-action: manipulation;
 }
 
 @keyframes cell-pop {

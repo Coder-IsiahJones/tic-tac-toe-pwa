@@ -1,4 +1,4 @@
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 
 const LINES: [number, number, number][] = [
   [0, 1, 2],
@@ -17,6 +17,8 @@ export type GameStatus = 'playing' | Player | 'draw'
 export function useTicTacToe() {
   const board = ref<string[]>(Array(9).fill(''))
   const currentPlayer = ref<Player>('X')
+  const winsX = ref(0)
+  const winsO = ref(0)
 
   const winner = computed<Player | 'draw' | null>(() => {
     for (const [a, b, c] of LINES) {
@@ -66,6 +68,15 @@ export function useTicTacToe() {
     return 'playing'
   })
 
+  watch(status, (newStatus, oldStatus) => {
+    if (oldStatus === 'playing' && newStatus === 'X') {
+      winsX.value++
+    }
+    if (oldStatus === 'playing' && newStatus === 'O') {
+      winsO.value++
+    }
+  })
+
   function play(index: number): void {
     if (board.value[index] !== '' || status.value !== 'playing') {
       return
@@ -80,13 +91,21 @@ export function useTicTacToe() {
     currentPlayer.value = 'X'
   }
 
+  function resetScores(): void {
+    winsX.value = 0
+    winsO.value = 0
+  }
+
   return {
     board,
     currentPlayer,
     winner,
     winningLine,
     status,
+    winsX,
+    winsO,
     play,
     reset,
+    resetScores,
   }
 }
