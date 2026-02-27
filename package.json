@@ -19,7 +19,8 @@
   "dependencies": {
     "pinia": "^3.0.4",
     "vue": "^3.5.29",
-    "vue-router": "^5.0.3"
+    "vue-router": "^5.0.3",
+    "workbox-window": "^7.4.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
@@ -45,6 +46,7 @@
     "tailwindcss": "^4.0.0",
     "typescript": "~5.9.3",
     "vite": "beta",
+    "vite-plugin-pwa": "^1.2.0",
     "vite-plugin-vue-devtools": "^8.0.6",
     "vitest": "^4.0.18",
     "vue-tsc": "^3.2.5"
