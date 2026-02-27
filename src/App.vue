@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import GameBoard from './components/GameBoard.vue'
 import GameModeMenu from './components/GameModeMenu.vue'
+import Scoreboard from './components/Scoreboard.vue'
 import GameStatus from './components/GameStatus.vue'
 import { getComputerMove } from './composables/useTicTacToeAI'
 import { useTicTacToe } from './composables/useTicTacToe'
@@ -10,7 +11,8 @@ import type { GameMode } from './components/GameModeMenu.vue'
 type Mode = 'menu' | GameMode
 
 const mode = ref<Mode>('menu')
-const { board, currentPlayer, status, winningLine, play, reset } = useTicTacToe()
+const { board, currentPlayer, status, winningLine, winsX, winsO, play, reset, resetScores } =
+  useTicTacToe()
 const boardRef = ref<InstanceType<typeof GameBoard> | null>(null)
 
 function onSelectMode(selected: GameMode): void {
@@ -92,7 +94,15 @@ watch(
         >
           Back to menu
         </button>
+        <Scoreboard
+          v-if="mode !== 'menu'"
+          :wins-x="winsX"
+          :wins-o="winsO"
+          :game-mode="mode"
+          @reset-scores="resetScores"
+        />
         <span
+          v-else
           class="rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider text-amber-200/90 bg-amber-500/10 border border-amber-400/20"
         >
           X & O

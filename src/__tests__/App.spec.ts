@@ -71,4 +71,24 @@ describe('App', () => {
     expect(cells[1]!.text()).toBe('O')
     expect(wrapper.text()).toContain("Player X's turn")
   })
+
+  it('shows scoreboard in two-player mode with X and O counts', async () => {
+    const wrapper = mount(App)
+    await wrapper.findAll('button[role="menuitem"]')[1]!.trigger('click')
+    const scoreboard = wrapper.find('[aria-label^="Score:"]')
+    expect(scoreboard.exists()).toBe(true)
+    expect(scoreboard.text()).toContain('X')
+    expect(scoreboard.text()).toContain('O')
+    expect(scoreboard.text()).toContain('0')
+  })
+
+  it('shows scoreboard in vs-computer mode with You and Computer counts', async () => {
+    const wrapper = mount(App)
+    await wrapper.find('button[role="menuitem"]').trigger('click')
+    const scoreboard = wrapper.find('[aria-label^="Score:"]')
+    expect(scoreboard.exists()).toBe(true)
+    expect(scoreboard.text()).toContain('You')
+    expect(scoreboard.text()).toContain('Computer')
+    expect(scoreboard.text()).toContain('0')
+  })
 })

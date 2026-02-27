@@ -56,7 +56,8 @@ describe('GameStatus', () => {
     const wrapper = mount(GameStatus, {
       props: { status: 'playing', currentPlayer: 'X', gameMode: 'two-player' },
     })
-    await wrapper.find('button').trigger('click')
+    const restartBtn = wrapper.find('button')
+    await restartBtn.trigger('click')
     expect(wrapper.emitted('restart')).toHaveLength(1)
   })
 
