@@ -81,12 +81,8 @@ function onRestart(): void {
       class="relative z-10 py-4 px-4 border-t border-white/5 text-center text-slate-500 text-sm"
       role="contentinfo"
     >
-      <p>
-        Classic two-player game · X goes first · Built with Vue
-      </p>
-      <p class="mt-1 text-slate-600">
-        © {{ new Date().getFullYear() }}
-      </p>
+      <p>Classic two-player game · X goes first · Built with Vue</p>
+      <p class="mt-1 text-slate-600">© {{ new Date().getFullYear() }}</p>
     </footer>
   </div>
 </template>

@@ -70,7 +70,7 @@ export function useTicTacToe() {
     if (board.value[index] !== '' || status.value !== 'playing') {
       return
     }
-    
+
     board.value[index] = currentPlayer.value
     currentPlayer.value = currentPlayer.value === 'X' ? 'O' : 'X'
   }
