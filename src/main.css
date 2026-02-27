@@ -1,1 +1,167 @@
 @import 'tailwindcss';
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+  --glow-x: 255 191 0;
+  --glow-o: 34 211 238;
+  --board-bg: 15 23 42;
+  --surface: 30 41 59;
+}
+
+body {
+  font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes cell-pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px rgb(var(--glow-x) / 0.3),
+      0 0 40px rgb(var(--glow-o) / 0.15);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgb(var(--glow-x) / 0.4),
+      0 0 56px rgb(var(--glow-o) / 0.25);
+  }
+}
+
+@keyframes shine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.cell-mark {
+  animation: cell-pop 0.25s ease-out;
+}
+
+.board-glow {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Winning line: staggered reveal then continuous pulse */
+@keyframes win-reveal {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+    box-shadow: 0 0 0 0 rgb(52 211 153 / 0);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow:
+      0 0 28px rgb(52 211 153 / 0.5),
+      0 0 0 4px rgb(52 211 153 / 0.3);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow:
+      0 0 24px rgb(52 211 153 / 0.4),
+      0 0 0 2px rgb(52 211 153 / 0.25);
+  }
+}
+
+@keyframes win-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 24px rgb(52 211 153 / 0.4),
+      0 0 0 2px rgb(52 211 153 / 0.25);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow:
+      0 0 32px rgb(52 211 153 / 0.55),
+      0 0 0 3px rgb(52 211 153 / 0.35);
+  }
+}
+
+.win-cell {
+  animation:
+    win-reveal 0.4s ease-out forwards,
+    win-pulse 1.2s ease-in-out 0.5s infinite;
+}
+
+/* Win/draw message entrance */
+@keyframes result-reveal {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.result-reveal {
+  animation: result-reveal 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Draw: board and cells */
+@keyframes draw-board {
+  0% {
+    border-color: rgb(71 85 105 / 0.5);
+    outline: 0 solid rgb(148 163 184 / 0);
+  }
+  30% {
+    border-color: rgb(148 163 184 / 0.6);
+    outline: 3px solid rgb(148 163 184 / 0.2);
+    outline-offset: 2px;
+  }
+  100% {
+    border-color: rgb(71 85 105 / 0.5);
+    outline: 0 solid rgb(148 163 184 / 0);
+  }
+}
+
+.board-draw {
+  animation: draw-board 0.8s ease-out forwards;
+}
+
+@keyframes draw-cell {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.draw-cell {
+  animation: draw-cell 0.5s ease-out forwards;
+}
