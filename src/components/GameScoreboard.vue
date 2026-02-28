@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { GameMode } from './GameModeMenu.vue'
+import type { GameMode } from './GameModeMenu.vue';
 
 defineProps<{
-  winsX: number
-  winsO: number
-  gameMode: GameMode
-}>()
+  winsX: number;
+  winsO: number;
+  gameMode: GameMode;
+}>();
 </script>
 
 <template>

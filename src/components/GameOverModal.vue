@@ -1,30 +1,30 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
-import type { GameStatus } from '../composables/useTicTacToe'
-import type { GameMode } from './GameModeMenu.vue'
+import { onMounted, onUnmounted } from 'vue';
+import type { GameStatus } from '../composables/useTicTacToe';
+import type { GameMode } from './GameModeMenu.vue';
 
 defineProps<{
-  status: GameStatus
-  gameMode: GameMode
-}>()
+  status: GameStatus;
+  gameMode: GameMode;
+}>();
 
 const emit = defineEmits<{
-  playAgain: []
-}>()
+  playAgain: [];
+}>();
 
 function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') {
-    emit('playAgain')
+    emit('playAgain');
   }
 }
 
 onMounted(() => {
-  document.addEventListener('keydown', onKeydown)
-})
+  document.addEventListener('keydown', onKeydown);
+});
 
 onUnmounted(() => {
-  document.removeEventListener('keydown', onKeydown)
-})
+  document.removeEventListener('keydown', onKeydown);
+});
 </script>
 
 <template>

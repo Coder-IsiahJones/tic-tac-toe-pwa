@@ -1,4 +1,4 @@
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch } from 'vue';
 
 const LINES: [number, number, number][] = [
   [0, 1, 2],
@@ -9,108 +9,110 @@ const LINES: [number, number, number][] = [
   [2, 5, 8],
   [0, 4, 8],
   [2, 4, 6],
-]
+];
 
-export type Player = 'X' | 'O'
-export type GameStatus = 'playing' | Player | 'draw'
+export type Player = 'X' | 'O';
+export type GameStatus = 'playing' | Player | 'draw';
 
-type HistoryEntry = { board: string[]; currentPlayer: Player }
+type HistoryEntry = { board: string[]; currentPlayer: Player };
 
 function initialEntry(): HistoryEntry {
-  return { board: Array(9).fill(''), currentPlayer: 'X' }
+  return { board: Array(9).fill(''), currentPlayer: 'X' };
 }
 
 export function useTicTacToe() {
-  const board = ref<string[]>(Array(9).fill(''))
-  const currentPlayer = ref<Player>('X')
-  const winsX = ref(0)
-  const winsO = ref(0)
-  const history = ref<HistoryEntry[]>([initialEntry()])
+  const board = ref<string[]>(Array(9).fill(''));
+  const currentPlayer = ref<Player>('X');
+  const winsX = ref(0);
+  const winsO = ref(0);
+  const history = ref<HistoryEntry[]>([initialEntry()]);
 
   const winner = computed<Player | 'draw' | null>(() => {
     for (const [a, b, c] of LINES) {
-      const va = board.value[a]
-      const vb = board.value[b]
-      const vc = board.value[c]
+      const va = board.value[a];
+      const vb = board.value[b];
+      const vc = board.value[c];
       if (va && va === vb && vb === vc) {
-        return va as Player
+        return va as Player;
       }
     }
 
     if (
       board.value.every((cell) => {
-        return cell !== ''
+        return cell !== '';
       })
     ) {
-      return 'draw'
+      return 'draw';
     }
 
-    return null
-  })
+    return null;
+  });
 
   const winningLine = computed<[number, number, number] | null>(() => {
     if (!winner.value || winner.value === 'draw') {
-      return null
+      return null;
     }
 
     for (const line of LINES) {
-      const [a, b, c] = line
-      const v = board.value[a]
+      const [a, b, c] = line;
+      const v = board.value[a];
       if (v && board.value[b] === v && board.value[c] === v) {
-        return line
+        return line;
       }
     }
 
-    return null
-  })
+    return null;
+  });
 
   const status = computed<GameStatus>(() => {
     if (winner.value === 'draw') {
-      return 'draw'
+      return 'draw';
     }
     if (winner.value) {
-      return winner.value
+      return winner.value;
     }
 
-    return 'playing'
-  })
+    return 'playing';
+  });
 
   watch(status, (newStatus, oldStatus) => {
     if (oldStatus === 'playing' && newStatus === 'X') {
-      winsX.value++
+      winsX.value++;
     }
     if (oldStatus === 'playing' && newStatus === 'O') {
-      winsO.value++
+      winsO.value++;
     }
-  })
+  });
 
   function play(index: number): void {
     if (board.value[index] !== '' || status.value !== 'playing') {
-      return
+      return;
     }
 
-    board.value[index] = currentPlayer.value
-    currentPlayer.value = currentPlayer.value === 'X' ? 'O' : 'X'
+    board.value[index] = currentPlayer.value;
+    currentPlayer.value = currentPlayer.value === 'X' ? 'O' : 'X';
     history.value.push({
       board: [...board.value],
       currentPlayer: currentPlayer.value,
-    })
+    });
   }
 
   function undo(): void {
-    if (history.value.length <= 1) return
-    history.value.pop()
-    const prev = history.value[history.value.length - 1]!
-    board.value = [...prev.board]
-    currentPlayer.value = prev.currentPlayer
+    if (history.value.length <= 1) return;
+    history.value.pop();
+    const prev = history.value[history.value.length - 1]!;
+    board.value = [...prev.board];
+    currentPlayer.value = prev.currentPlayer;
   }
 
-  const historyLength = computed(() => history.value.length)
+  const historyLength = computed(() => {
+    return history.value.length;
+  });
 
   function reset(): void {
-    board.value = Array(9).fill('')
-    currentPlayer.value = 'X'
-    history.value = [initialEntry()]
+    board.value = Array(9).fill('');
+    currentPlayer.value = 'X';
+    history.value = [initialEntry()];
   }
 
   return {
@@ -125,5 +127,5 @@ export function useTicTacToe() {
     play,
     undo,
     reset,
-  }
+  };
 }

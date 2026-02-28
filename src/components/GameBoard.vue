@@ -1,38 +1,38 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from 'vue';
 
 defineProps<{
-  board: readonly string[]
-  disabled: boolean
-  winningLine: readonly [number, number, number] | null
-  isDraw?: boolean
-}>()
+  board: readonly string[];
+  disabled: boolean;
+  winningLine: readonly [number, number, number] | null;
+  isDraw?: boolean;
+}>();
 
 const emit = defineEmits<{
-  'cell-click': [index: number]
-}>()
+  'cell-click': [index: number];
+}>();
 
-const gridRef = ref<HTMLElement | null>(null)
+const gridRef = ref<HTMLElement | null>(null);
 
 function focusFirstCell(): void {
-  gridRef.value?.querySelector<HTMLButtonElement>('button')?.focus()
+  gridRef.value?.querySelector<HTMLButtonElement>('button')?.focus();
 }
 
 function winCellDelay(
   index: number,
   winningLine: readonly [number, number, number] | null,
 ): string {
-  if (!winningLine || !winningLine.includes(index)) return '0s'
-  const position = winningLine.indexOf(index)
-  const stagger = position * 0.1
-  return `${stagger}s, ${0.5 + stagger}s`
+  if (!winningLine || !winningLine.includes(index)) return '0s';
+  const position = winningLine.indexOf(index);
+  const stagger = position * 0.1;
+  return `${stagger}s, ${0.5 + stagger}s`;
 }
 
 function drawCellDelay(index: number): string {
-  return `${index * 0.04}s`
+  return `${index * 0.04}s`;
 }
 
-defineExpose({ focusFirstCell })
+defineExpose({ focusFirstCell });
 </script>
 
 <template>

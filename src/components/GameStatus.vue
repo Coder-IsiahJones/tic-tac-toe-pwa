@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import type { GameStatus, Player } from '../composables/useTicTacToe'
-import type { GameMode } from './GameModeMenu.vue'
+import type { GameStatus, Player } from '../composables/useTicTacToe';
+import type { GameMode } from './GameModeMenu.vue';
 
 withDefaults(
   defineProps<{
-    status: GameStatus
-    currentPlayer: Player
-    gameMode: GameMode
-    showButton?: boolean
+    status: GameStatus;
+    currentPlayer: Player;
+    gameMode: GameMode;
+    showButton?: boolean;
   }>(),
   { showButton: true },
-)
+);
 
 const emit = defineEmits<{
-  restart: []
-}>()
+  restart: [];
+}>();
 </script>
 
 <template>

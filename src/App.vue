@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { ref, watch, computed, onMounted, onUnmounted } from 'vue'
-import GameBoard from './components/GameBoard.vue'
-import GameModeMenu from './components/GameModeMenu.vue'
-import GameOverModal from './components/GameOverModal.vue'
-import GameScoreboard from './components/GameScoreboard.vue'
-import GameStatus from './components/GameStatus.vue'
-import { RotateCcw, Settings, X } from 'lucide-vue-next'
-import { getComputerMove } from './composables/useTicTacToeAI'
-import { useTicTacToe } from './composables/useTicTacToe'
-import type { GameMode } from './components/GameModeMenu.vue'
+import { ref, watch, computed, onMounted, onUnmounted } from 'vue';
+import GameBoard from './components/GameBoard.vue';
+import GameModeMenu from './components/GameModeMenu.vue';
+import GameOverModal from './components/GameOverModal.vue';
+import GameScoreboard from './components/GameScoreboard.vue';
+import GameStatus from './components/GameStatus.vue';
+import { RotateCcw, Settings, X } from 'lucide-vue-next';
+import { getComputerMove } from './composables/useTicTacToeAI';
+import { useTicTacToe } from './composables/useTicTacToe';
+import type { GameMode } from './components/GameModeMenu.vue';
 
-type Mode = 'menu' | GameMode
+type Mode = 'menu' | GameMode;
 
-const mode = ref<Mode>('menu')
+const mode = ref<Mode>('menu');
 const {
   board,
   currentPlayer,
@@ -24,89 +24,89 @@ const {
   play,
   undo,
   reset,
-} = useTicTacToe()
-const boardRef = ref<InstanceType<typeof GameBoard> | null>(null)
+} = useTicTacToe();
+const boardRef = ref<InstanceType<typeof GameBoard> | null>(null);
 
 const canUndo = computed(() => {
-  if (mode.value === 'two-player') return historyLength.value > 1
-  if (mode.value === 'vs-computer') return historyLength.value > 2
-  return false
-})
+  if (mode.value === 'two-player') return historyLength.value > 1;
+  if (mode.value === 'vs-computer') return historyLength.value > 2;
+  return false;
+});
 
 function onSelectMode(selected: GameMode): void {
-  mode.value = selected
-  reset()
+  mode.value = selected;
+  reset();
 }
 
 function onCellClick(index: number): void {
-  play(index)
+  play(index);
 }
 
 function onRestart(): void {
-  reset()
-  boardRef.value?.focusFirstCell()
+  reset();
+  boardRef.value?.focusFirstCell();
 }
 
 function onUndo(): void {
   if (mode.value === 'vs-computer') {
-    undo()
-    undo()
+    undo();
+    undo();
   } else {
-    undo()
+    undo();
   }
 }
 
 function goToMenu(): void {
-  mode.value = 'menu'
+  mode.value = 'menu';
 }
 
-const showControlsModal = ref(false)
+const showControlsModal = ref(false);
 
 function openSettings(): void {
-  showControlsModal.value = true
+  showControlsModal.value = true;
 }
 
 function closeControlsModal(): void {
-  showControlsModal.value = false
+  showControlsModal.value = false;
 }
 
 function onControlsModalKeydown(e: KeyboardEvent): void {
-  if (e.key === 'Escape' && showControlsModal.value) closeControlsModal()
+  if (e.key === 'Escape' && showControlsModal.value) closeControlsModal();
 }
 
 onMounted(() => {
-  document.addEventListener('keydown', onControlsModalKeydown)
-})
+  document.addEventListener('keydown', onControlsModalKeydown);
+});
 onUnmounted(() => {
-  document.removeEventListener('keydown', onControlsModalKeydown)
-})
+  document.removeEventListener('keydown', onControlsModalKeydown);
+});
 
 // In vs-computer mode, play computer move after human (X) moves when it's O's turn
 watch(
   [
     () => {
-      return board.value
+      return board.value;
     },
     () => {
-      return status.value
+      return status.value;
     },
     () => {
-      return currentPlayer.value
+      return currentPlayer.value;
     },
   ],
   () => {
     if (mode.value !== 'vs-computer' || status.value !== 'playing' || currentPlayer.value !== 'O') {
-      return
+      return;
     }
-    const computerIndex = getComputerMove([...board.value])
+    const computerIndex = getComputerMove([...board.value]);
     if (computerIndex >= 0) {
       setTimeout(() => {
-        return play(computerIndex)
-      }, 300)
+        return play(computerIndex);
+      }, 300);
     }
   },
   { flush: 'post' },
-)
+);
 </script>
 
 <template>
@@ -164,7 +164,10 @@ watch(
           :is-draw="status === 'draw'"
           @cell-click="onCellClick"
         />
-        <div v-if="status === 'playing' && canUndo" class="flex flex-wrap items-center justify-center gap-3">
+        <div
+          v-if="status === 'playing' && canUndo"
+          class="flex flex-wrap items-center justify-center gap-3"
+        >
           <button
             type="button"
             class="p-3 rounded-xl text-slate-200 bg-slate-700/80 hover:bg-slate-600/80 border border-slate-500/50 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
@@ -224,12 +227,7 @@ watch(
           @click.stop
         >
           <div class="flex items-center justify-between mb-6">
-            <h2
-              id="controls-modal-title"
-              class="text-xl font-bold text-slate-200"
-            >
-              Controls
-            </h2>
+            <h2 id="controls-modal-title" class="text-xl font-bold text-slate-200">Controls</h2>
             <button
               type="button"
               class="flex items-center justify-center min-w-[48px] min-h-[48px] -m-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-700/60 active:bg-slate-700 transition-colors touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800"
@@ -243,7 +241,10 @@ watch(
             <button
               type="button"
               class="w-full px-6 py-3 rounded-xl font-semibold text-slate-100 bg-linear-to-r from-slate-600 to-slate-700 hover:from-slate-500 hover:to-slate-600 border border-slate-500/50 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-              @click="onRestart(); closeControlsModal()"
+              @click="
+                onRestart();
+                closeControlsModal();
+              "
             >
               {{ status === 'playing' ? 'New game' : 'Play again' }}
             </button>

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-export type GameMode = 'two-player' | 'vs-computer'
+export type GameMode = 'two-player' | 'vs-computer';
 
 defineEmits<{
-  'select-mode': [mode: GameMode]
-}>()
+  'select-mode': [mode: GameMode];
+}>();
 </script>
 
 <template>
