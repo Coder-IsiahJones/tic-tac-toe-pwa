@@ -9,6 +9,7 @@ import GameScoreboard from './components/GameScoreboard.vue';
 import GameStatus from './components/GameStatus.vue';
 import { RotateCcw, Settings, X } from 'lucide-vue-next';
 import { getComputerMove } from './composables/useTicTacToeAI';
+import { useSoundEffects } from './composables/useSoundEffects';
 import { useTicTacToe } from './composables/useTicTacToe';
 import { usePreferencesStore } from './stores/preferences';
 import { useStatsStore } from './stores/stats';
@@ -16,7 +17,8 @@ import type { GameMode } from './components/GameModeMenu.vue';
 
 const preferences = usePreferencesStore();
 const statsStore = useStatsStore();
-const { reduceMotion, aiDifficulty } = storeToRefs(preferences);
+const { reduceMotion, aiDifficulty, soundEnabled } = storeToRefs(preferences);
+const { playMove, playWin, playDraw } = useSoundEffects(soundEnabled);
 
 type Mode = 'menu' | GameMode;
 
@@ -41,7 +43,7 @@ function onSelectMode(selected: GameMode): void {
 }
 
 function onCellClick(index: number): void {
-  play(index);
+  if (play(index)) playMove();
 }
 
 function onRestart(): void {
@@ -83,12 +85,14 @@ onUnmounted(() => {
   document.removeEventListener('keydown', onControlsModalKeydown);
 });
 
-// Record game outcome to stats store when a game ends
+// Record game outcome to stats store when a game ends; play win/draw sounds
 watch(
   () => status.value,
   (newStatus, oldStatus) => {
     if (oldStatus === 'playing' && newStatus !== 'playing' && mode.value !== 'menu') {
       statsStore.recordResult(mode.value, newStatus);
+      if (newStatus === 'draw') playDraw();
+      else playWin();
     }
   },
 );
@@ -126,7 +130,7 @@ watch(
     const computerIndex = getComputerMove([...board.value], aiDifficulty.value);
     if (computerIndex >= 0) {
       setTimeout(() => {
-        return play(computerIndex);
+        if (play(computerIndex)) playMove();
       }, 300);
     }
   },
@@ -368,6 +372,25 @@ watch(
                 v-model="reduceMotion"
                 aria-label="Reduce motion"
                 input-id="reduce-motion-switch"
+              />
+            </div>
+            <div
+              class="flex items-center justify-between gap-4 rounded-xl bg-slate-700/40 px-4 py-3 border border-slate-600/40"
+              role="group"
+              aria-labelledby="sound-effects-label"
+            >
+              <label
+                id="sound-effects-label"
+                for="sound-effects-switch"
+                class="text-sm font-medium text-slate-200"
+              >
+                Sound effects
+              </label>
+              <ToggleSwitch
+                id="sound-effects-switch"
+                v-model="soundEnabled"
+                aria-label="Sound effects"
+                input-id="sound-effects-switch"
               />
             </div>
             <div

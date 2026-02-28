@@ -11,18 +11,18 @@ describe('useTicTacToe', () => {
 
   it('play() places mark and alternates player', () => {
     const { board, currentPlayer, play } = useTicTacToe();
-    play(0);
+    expect(play(0)).toBe(true);
     expect(board.value[0]).toBe('X');
     expect(currentPlayer.value).toBe('O');
-    play(1);
+    expect(play(1)).toBe(true);
     expect(board.value[1]).toBe('O');
     expect(currentPlayer.value).toBe('X');
   });
 
   it('play() does nothing when cell is already filled', () => {
     const { board, currentPlayer, play } = useTicTacToe();
-    play(0);
-    play(0);
+    expect(play(0)).toBe(true);
+    expect(play(0)).toBe(false);
     expect(board.value[0]).toBe('X');
     expect(currentPlayer.value).toBe('O');
   });
@@ -35,7 +35,7 @@ describe('useTicTacToe', () => {
     play(4); // O
     play(2); // X wins
     const before = [...board.value];
-    play(5);
+    expect(play(5)).toBe(false);
     expect(board.value).toEqual(before);
   });
 

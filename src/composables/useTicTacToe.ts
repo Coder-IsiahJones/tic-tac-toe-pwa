@@ -73,9 +73,9 @@ export function useTicTacToe() {
     return 'playing';
   });
 
-  function play(index: number): void {
+  function play(index: number): boolean {
     if (board.value[index] !== '' || status.value !== 'playing') {
-      return;
+      return false;
     }
 
     board.value[index] = currentPlayer.value;
@@ -84,6 +84,7 @@ export function useTicTacToe() {
       board: [...board.value],
       currentPlayer: currentPlayer.value,
     });
+    return true;
   }
 
   function undo(): void {
