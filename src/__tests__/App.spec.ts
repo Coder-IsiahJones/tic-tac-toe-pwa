@@ -4,9 +4,8 @@ import { mount } from '@vue/test-utils'
 import App from '../App.vue'
 
 describe('App', () => {
-  it('shows the game title and mode menu on mount', () => {
+  it('shows the mode menu on mount', () => {
     const wrapper = mount(App)
-    expect(wrapper.text()).toContain('Tic Tac Toe')
     expect(wrapper.text()).toContain('Choose how you want to play')
     expect(wrapper.text()).toContain('Single player')
     expect(wrapper.text()).toContain('Two player')

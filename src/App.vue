@@ -69,45 +69,18 @@ watch(
 
     <!-- Header -->
     <header
+      v-if="mode !== 'menu'"
       class="relative z-10 flex items-center justify-between py-5 px-6 sm:px-10 border-b border-amber-500/20 bg-linear-to-r from-amber-950/30 via-slate-900/50 to-cyan-950/30 backdrop-blur-sm shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)]"
       role="banner"
     >
-      <div class="flex items-center gap-3">
-        <span
-          class="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-amber-500/20 to-cyan-500/20 border border-amber-400/20 text-amber-200 font-bold text-lg shadow-inner"
-          aria-hidden="true"
-        >
-          X
-        </span>
-        <h1
-          class="text-2xl sm:text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-amber-200 via-amber-100 to-cyan-200 drop-shadow-[0_0_20px_rgba(251,191,36,0.15)]"
-        >
-          Tic Tac Toe
-        </h1>
-      </div>
-      <div class="flex items-center gap-3">
-        <button
-          v-if="mode !== 'menu'"
-          type="button"
-          class="rounded-full px-4 py-2 text-xs font-semibold text-slate-300 hover:text-slate-100 bg-slate-700/60 hover:bg-slate-600/60 border border-slate-500/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-          @click="goToMenu"
-        >
-          Back to menu
-        </button>
-        <Scoreboard
-          v-if="mode !== 'menu'"
-          :wins-x="winsX"
-          :wins-o="winsO"
-          :game-mode="mode"
-          @reset-scores="resetScores"
-        />
-        <span
-          v-else
-          class="rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider text-amber-200/90 bg-amber-500/10 border border-amber-400/20"
-        >
-          X & O
-        </span>
-      </div>
+      <button
+        type="button"
+        class="rounded-full px-4 py-2 text-xs font-semibold text-slate-300 hover:text-slate-100 bg-slate-700/60 hover:bg-slate-600/60 border border-slate-500/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+        @click="goToMenu"
+      >
+        Back to menu
+      </button>
+      <Scoreboard :wins-x="winsX" :wins-o="winsO" :game-mode="mode" @reset-scores="resetScores" />
     </header>
 
     <!-- Main: menu or game -->
