@@ -51,7 +51,7 @@ jobs:
         run: pnpm run build-only
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps
 
       - name: Run E2E tests
         run: pnpm run test:e2e
