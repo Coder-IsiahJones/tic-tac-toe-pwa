@@ -183,14 +183,12 @@ watch(
           :is-draw="status === 'draw'"
           @cell-click="onCellClick"
         />
-        <div
-          v-if="status === 'playing' && canUndo"
-          class="flex flex-wrap items-center justify-center gap-3"
-        >
+        <div class="flex flex-wrap items-center justify-center gap-3 min-h-[52px]">
           <button
+            v-show="status === 'playing' && canUndo"
             type="button"
             class="p-3 rounded-xl text-slate-200 bg-slate-700/80 hover:bg-slate-600/80 border border-slate-500/50 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-            aria-label="Undo"
+            aria-label="Undo last move"
             @click="onUndo"
           >
             <RotateCcw :size="24" aria-hidden="true" />
