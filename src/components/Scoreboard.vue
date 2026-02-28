@@ -24,7 +24,7 @@ const emit = defineEmits<{
       "
     >
       <div
-        class="flex flex-col items-center justify-center min-w-[56px] sm:min-w-[64px] px-3 py-1.5 bg-amber-500/10 border-r border-amber-400/20"
+        class="flex w-[84px] sm:w-[96px] flex-col items-center justify-center px-3 py-1.5 bg-amber-500/10 border-r border-amber-400/20"
       >
         <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-amber-400/80">
           {{ gameMode === 'vs-computer' ? 'You' : 'X' }}
@@ -34,7 +34,7 @@ const emit = defineEmits<{
         </span>
       </div>
       <div
-        class="flex flex-col items-center justify-center min-w-[56px] sm:min-w-[64px] px-3 py-1.5 bg-cyan-500/10"
+        class="flex w-[84px] sm:w-[96px] flex-col items-center justify-center px-3 py-1.5 bg-cyan-500/10"
       >
         <span class="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-cyan-400/80">
           {{ gameMode === 'vs-computer' ? 'Computer' : 'O' }}
