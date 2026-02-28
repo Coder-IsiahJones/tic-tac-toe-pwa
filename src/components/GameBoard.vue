@@ -41,7 +41,7 @@ defineExpose({ focusFirstCell })
     role="grid"
     aria-label="Tic tac toe board"
     :class="[
-      'board-glow relative z-10 inline-grid grid-cols-3 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-800/80 backdrop-blur-sm border border-slate-600/50 shadow-[0_0_0_1px_rgba(255,255,255,0.05),0_25px_50px_-12px_rgba(0,0,0,0.5)]',
+      'board-glow relative z-10 inline-grid grid-cols-3 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-800/80 backdrop-blur-sm border border-slate-600/50 shadow-[0_0_0_1px_rgba(255,255,255,0.05),0_25px_50px_-12px_rgba(0,0,0,0.5)] board-contain',
       isDraw && 'board-draw',
     ]"
   >
