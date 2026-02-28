@@ -181,3 +181,24 @@ body {
   transform-origin: center;
   animation: draw-cell 0.5s ease-out forwards;
 }
+
+/* Respect reduce motion preference (user setting and system) */
+[data-reduce-motion='true'] .cell-mark,
+[data-reduce-motion='true'] .board-glow,
+[data-reduce-motion='true'] .win-cell,
+[data-reduce-motion='true'] .result-reveal,
+[data-reduce-motion='true'] .board-draw,
+[data-reduce-motion='true'] .draw-cell {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell-mark,
+  .board-glow,
+  .win-cell,
+  .result-reveal,
+  .board-draw,
+  .draw-cell {
+    animation: none;
+  }
+}

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ToggleSwitch from 'primevue/toggleswitch';
+import { storeToRefs } from 'pinia';
 import { ref, watch, computed, onMounted, onUnmounted } from 'vue';
 import GameBoard from './components/GameBoard.vue';
 import GameModeMenu from './components/GameModeMenu.vue';
@@ -8,7 +10,11 @@ import GameStatus from './components/GameStatus.vue';
 import { RotateCcw, Settings, X } from 'lucide-vue-next';
 import { getComputerMove } from './composables/useTicTacToeAI';
 import { useTicTacToe } from './composables/useTicTacToe';
+import { usePreferencesStore } from './stores/preferences';
 import type { GameMode } from './components/GameModeMenu.vue';
+
+const preferences = usePreferencesStore();
+const { reduceMotion } = storeToRefs(preferences);
 
 type Mode = 'menu' | GameMode;
 
@@ -80,6 +86,19 @@ onMounted(() => {
 onUnmounted(() => {
   document.removeEventListener('keydown', onControlsModalKeydown);
 });
+
+// Sync reduce motion preference to document for CSS
+watch(
+  reduceMotion,
+  (value) => {
+    if (value) {
+      document.documentElement.setAttribute('data-reduce-motion', 'true');
+    } else {
+      document.documentElement.removeAttribute('data-reduce-motion');
+    }
+  },
+  { immediate: true },
+);
 
 // In vs-computer mode, play computer move after human (X) moves when it's O's turn
 watch(
@@ -237,17 +256,38 @@ watch(
               <X :size="24" aria-hidden="true" />
             </button>
           </div>
-          <div v-if="mode !== 'menu'" class="flex flex-col gap-3">
-            <button
-              type="button"
-              class="w-full px-6 py-3 rounded-xl font-semibold text-slate-100 bg-linear-to-r from-slate-600 to-slate-700 hover:from-slate-500 hover:to-slate-600 border border-slate-500/50 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-              @click="
-                onRestart();
-                closeControlsModal();
-              "
+          <div class="flex flex-col gap-4">
+            <div
+              class="flex items-center justify-between gap-4 rounded-xl bg-slate-700/40 px-4 py-3 border border-slate-600/40"
+              role="group"
+              aria-labelledby="reduce-motion-label"
             >
-              {{ status === 'playing' ? 'New game' : 'Play again' }}
-            </button>
+              <label
+                id="reduce-motion-label"
+                for="reduce-motion-switch"
+                class="text-sm font-medium text-slate-200"
+              >
+                Reduce motion
+              </label>
+              <ToggleSwitch
+                id="reduce-motion-switch"
+                v-model="reduceMotion"
+                aria-label="Reduce motion"
+                input-id="reduce-motion-switch"
+              />
+            </div>
+            <div v-if="mode !== 'menu'" class="flex flex-col gap-3">
+              <button
+                type="button"
+                class="w-full px-6 py-3 rounded-xl font-semibold text-slate-100 bg-linear-to-r from-slate-600 to-slate-700 hover:from-slate-500 hover:to-slate-600 border border-slate-500/50 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+                @click="
+                  onRestart();
+                  closeControlsModal();
+                "
+              >
+                {{ status === 'playing' ? 'New game' : 'Play again' }}
+              </button>
+            </div>
           </div>
         </div>
       </div>
