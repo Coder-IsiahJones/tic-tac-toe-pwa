@@ -1,0 +1,36 @@
+---
+description: Core coding standards for the tic-tac-toe project (Vue 3, TypeScript, Vite)
+alwaysApply: true
+---
+
+# Coding Standards
+
+## Stack & Conventions
+
+- **Vue 3**: Use Composition API and `<script setup lang="ts">`. Prefer composables for shared logic; keep components focused.
+- **TypeScript**: Strict mode. Export explicit types for props, composable returns, and store state. Prefer discriminated unions over booleans for complex state.
+- **State**: Pinia for global state; use `storeToRefs` when destructuring store state in components to keep reactivity.
+- **Styling**: Tailwind CSS. PrimeVue for UI primitives where used.
+
+## Code Style
+
+- **Curly braces**: Always use braces for control flow (`if`/`else`/`for`); match project ESLint `curly: ['error', 'all']`.
+- **Arrow functions**: Use block bodies with explicit `return`; match ESLint `arrow-body-style: ['error', 'always']`.
+- **Formatting**: Use Oxfmt; run `pnpm format` before committing.
+
+## Structure & Data
+
+- Co-locate data and UI: keep composables and types near the components that use them.
+- Prefer deriving state from props or existing state instead of duplicating it in refs or effects.
+- Use `watch`/`watchEffect` sparingly; avoid effects for pure computations or data that can be derived.
+
+## Accessibility & Testing
+
+- Follow WAI-ARIA where relevant: roles, labels, keyboard support. Preserve focus on modals and after actions.
+- Unit tests: Vitest + Vue Test Utils; test behavior and user-visible outcomes, not implementation details.
+- E2E: Playwright; mock only at network boundaries, not framework internals.
+
+## Quality
+
+- Fix ESLint and TypeScript errors; don’t disable rules without a short, justified comment.
+- Prefer small, single-purpose components and composables; extract when logic or template grows.
