@@ -91,11 +91,6 @@ export function useTicTacToe() {
     currentPlayer.value = 'X'
   }
 
-  function resetScores(): void {
-    winsX.value = 0
-    winsO.value = 0
-  }
-
   return {
     board,
     currentPlayer,
@@ -106,6 +101,5 @@ export function useTicTacToe() {
     winsO,
     play,
     reset,
-    resetScores,
   }
 }

@@ -6,10 +6,6 @@ defineProps<{
   winsO: number
   gameMode: GameMode
 }>()
-
-const emit = defineEmits<{
-  'reset-scores': []
-}>()
 </script>
 
 <template>
@@ -44,13 +40,5 @@ const emit = defineEmits<{
         </span>
       </div>
     </div>
-    <button
-      v-if="winsX > 0 || winsO > 0"
-      type="button"
-      class="text-xs font-medium text-slate-500 hover:text-slate-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 rounded px-2 py-1"
-      @click="emit('reset-scores')"
-    >
-      Reset
-    </button>
   </div>
 </template>

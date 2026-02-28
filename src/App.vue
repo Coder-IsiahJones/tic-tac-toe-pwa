@@ -11,8 +11,7 @@ import type { GameMode } from './components/GameModeMenu.vue'
 type Mode = 'menu' | GameMode
 
 const mode = ref<Mode>('menu')
-const { board, currentPlayer, status, winningLine, winsX, winsO, play, reset, resetScores } =
-  useTicTacToe()
+const { board, currentPlayer, status, winningLine, winsX, winsO, play, reset } = useTicTacToe()
 const boardRef = ref<InstanceType<typeof GameBoard> | null>(null)
 
 function onSelectMode(selected: GameMode): void {
@@ -92,12 +91,7 @@ watch(
       >
         Back to menu
       </button>
-      <GameScoreboard
-        :wins-x="winsX"
-        :wins-o="winsO"
-        :game-mode="mode"
-        @reset-scores="resetScores"
-      />
+      <GameScoreboard :wins-x="winsX" :wins-o="winsO" :game-mode="mode" />
     </header>
 
     <!-- Main: menu or game -->

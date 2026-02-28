@@ -18,7 +18,11 @@ function getWinner(board: string[]): 'X' | 'O' | 'draw' | null {
       return va as 'X' | 'O'
     }
   }
-  if (board.every((cell) => {return cell !== ''})) {
+  if (
+    board.every((cell) => {
+      return cell !== ''
+    })
+  ) {
     return 'draw'
   }
   return null
@@ -29,7 +33,13 @@ function getWinner(board: string[]): 'X' | 'O' | 'draw' | null {
  * Assumes O is the maximizing player and X is the minimizing player.
  */
 export function getComputerMove(board: string[]): number {
-  const emptyIndices = board.map((_, i) => {return i}).filter((i) => {return board[i] === ''})
+  const emptyIndices = board
+    .map((_, i) => {
+      return i
+    })
+    .filter((i) => {
+      return board[i] === ''
+    })
 
   if (emptyIndices.length === 0) {
     return -1
@@ -57,7 +67,13 @@ function minimax(board: string[], isMaximizing: boolean): number {
   if (winner === 'X') return -1
   if (winner === 'draw') return 0
 
-  const emptyIndices = board.map((_, i) => {return i}).filter((i) => {return board[i] === ''})
+  const emptyIndices = board
+    .map((_, i) => {
+      return i
+    })
+    .filter((i) => {
+      return board[i] === ''
+    })
 
   if (isMaximizing) {
     let bestScore = -Infinity

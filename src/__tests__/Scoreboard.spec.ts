@@ -26,26 +26,4 @@ describe('GameScoreboard', () => {
     expect(scoreboard.text()).toContain('1')
     expect(scoreboard.text()).toContain('3')
   })
-
-  it('shows Reset button when either score is non-zero and emits on click', async () => {
-    const wrapper = mount(GameScoreboard, {
-      props: { winsX: 1, winsO: 0, gameMode: 'two-player' },
-    })
-    const resetBtn = wrapper.findAll('button').find((b) => {
-      return b.text() === 'Reset'
-    })
-    expect(resetBtn).toBeDefined()
-    await resetBtn!.trigger('click')
-    expect(wrapper.emitted('reset-scores')).toHaveLength(1)
-  })
-
-  it('hides Reset button when both scores are zero', () => {
-    const wrapper = mount(GameScoreboard, {
-      props: { winsX: 0, winsO: 0, gameMode: 'two-player' },
-    })
-    const resetBtn = wrapper.findAll('button').find((b) => {
-      return b.text() === 'Reset'
-    })
-    expect(resetBtn).toBeUndefined()
-  })
 })
