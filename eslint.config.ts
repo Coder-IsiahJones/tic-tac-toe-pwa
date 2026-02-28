@@ -34,12 +34,13 @@ export default defineConfigWithVueTs(
 
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
+  skipFormatting,
+
   {
+    files: ['**/*.{vue,ts,mts,tsx}'],
     rules: {
       curly: ['error', 'all'],
       'arrow-body-style': ['error', 'always'],
     },
   },
-
-  skipFormatting,
 );

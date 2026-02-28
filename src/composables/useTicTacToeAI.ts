@@ -31,7 +31,13 @@ function getWinner(board: string[]): 'X' | 'O' | 'draw' | null {
 }
 
 function getEmptyIndices(board: string[]): number[] {
-  return board.map((_, i) => i).filter((i) => board[i] === '');
+  return board
+    .map((_, i) => {
+      return i;
+    })
+    .filter((i) => {
+      return board[i] === '';
+    });
 }
 
 function getBestMoveMinimax(board: string[], emptyIndices: number[]): number {
@@ -79,9 +85,17 @@ export function getComputerMove(board: string[], difficulty: AIDifficulty = 'har
 
 function minimax(board: string[], isMaximizing: boolean): number {
   const winner = getWinner(board);
-  if (winner === 'O') return 1;
-  if (winner === 'X') return -1;
-  if (winner === 'draw') return 0;
+  if (winner === 'O') {
+    return 1;
+  }
+
+  if (winner === 'X') {
+    return -1;
+  }
+
+  if (winner === 'draw') {
+    return 0;
+  }
 
   const emptyIndices = board
     .map((_, i) => {

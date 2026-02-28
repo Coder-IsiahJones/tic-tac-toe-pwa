@@ -14,7 +14,8 @@
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "oxfmt ."
+    "format": "oxfmt .",
+    "format:all": "run-s format lint"
   },
   "dependencies": {
     "@primeuix/themes": "^2.0.3",

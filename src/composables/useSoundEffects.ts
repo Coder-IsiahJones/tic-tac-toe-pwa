@@ -4,11 +4,18 @@ import { toValue } from 'vue';
 let audioContext: AudioContext | null = null;
 
 function getContext(): AudioContext | null {
-  if (typeof window === 'undefined') return null;
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
   const Ctx =
     window.AudioContext ||
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (typeof Ctx !== 'function') return null;
+
+  if (typeof Ctx !== 'function') {
+    return null;
+  }
+
   if (!audioContext) {
     try {
       audioContext = new Ctx();
@@ -26,7 +33,9 @@ function playTone(
   type: OscillatorType = 'sine',
 ): void {
   const ctx = getContext();
-  if (!ctx) return;
+  if (!ctx) {
+    return;
+  }
 
   try {
     const now = ctx.currentTime;
@@ -50,14 +59,22 @@ function playTone(
 
 export function useSoundEffects(enabled: MaybeRefOrGetter<boolean>) {
   function playMove(): void {
-    if (!toValue(enabled)) return;
+    if (!toValue(enabled)) {
+      return;
+    }
     playTone(440, 80, 0.12);
   }
 
   function playWin(): void {
-    if (!toValue(enabled)) return;
+    if (!toValue(enabled)) {
+      return;
+    }
+
     const ctx = getContext();
-    if (!ctx) return;
+    if (!ctx) {
+      return;
+    }
+
     try {
       const now = ctx.currentTime;
       const freqs = [523, 659, 784];
@@ -80,7 +97,9 @@ export function useSoundEffects(enabled: MaybeRefOrGetter<boolean>) {
   }
 
   function playDraw(): void {
-    if (!toValue(enabled)) return;
+    if (!toValue(enabled)) {
+      return;
+    }
     playTone(330, 200, 0.1, 'sine');
   }
 

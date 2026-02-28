@@ -22,7 +22,9 @@ function winCellDelay(
   index: number,
   winningLine: readonly [number, number, number] | null,
 ): string {
-  if (!winningLine || !winningLine.includes(index)) return '0s';
+  if (!winningLine || !winningLine.includes(index)) {
+    return '0s';
+  }
   const position = winningLine.indexOf(index);
   const stagger = position * 0.1;
   return `${stagger}s, ${0.5 + stagger}s`;

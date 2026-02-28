@@ -26,14 +26,19 @@ const mode = ref<Mode>('menu');
 const { board, currentPlayer, status, winningLine, historyLength, play, undo, reset } =
   useTicTacToe();
 
-const currentModeStats = computed(() =>
-  mode.value !== 'menu' ? statsStore.stats[mode.value] : null,
-);
+const currentModeStats = computed(() => {
+  return mode.value !== 'menu' ? statsStore.stats[mode.value] : null;
+});
 const boardRef = ref<InstanceType<typeof GameBoard> | null>(null);
 
 const canUndo = computed(() => {
-  if (mode.value === 'two-player') return historyLength.value > 1;
-  if (mode.value === 'vs-computer') return historyLength.value > 2;
+  if (mode.value === 'two-player') {
+    return historyLength.value > 1;
+  }
+
+  if (mode.value === 'vs-computer') {
+    return historyLength.value > 2;
+  }
   return false;
 });
 
@@ -43,7 +48,9 @@ function onSelectMode(selected: GameMode): void {
 }
 
 function onCellClick(index: number): void {
-  if (play(index)) playMove();
+  if (play(index)) {
+    playMove();
+  }
 }
 
 function onRestart(): void {
@@ -75,7 +82,9 @@ function closeControlsModal(): void {
 }
 
 function onControlsModalKeydown(e: KeyboardEvent): void {
-  if (e.key === 'Escape' && showControlsModal.value) closeControlsModal();
+  if (e.key === 'Escape' && showControlsModal.value) {
+    closeControlsModal();
+  }
 }
 
 onMounted(() => {
@@ -87,12 +96,17 @@ onUnmounted(() => {
 
 // Record game outcome to stats store when a game ends; play win/draw sounds
 watch(
-  () => status.value,
+  () => {
+    return status.value;
+  },
   (newStatus, oldStatus) => {
     if (oldStatus === 'playing' && newStatus !== 'playing' && mode.value !== 'menu') {
       statsStore.recordResult(mode.value, newStatus);
-      if (newStatus === 'draw') playDraw();
-      else playWin();
+      if (newStatus === 'draw') {
+        playDraw();
+      } else {
+        playWin();
+      }
     }
   },
 );
@@ -130,7 +144,9 @@ watch(
     const computerIndex = getComputerMove([...board.value], aiDifficulty.value);
     if (computerIndex >= 0) {
       setTimeout(() => {
-        if (play(computerIndex)) playMove();
+        if (play(computerIndex)) {
+          playMove();
+        }
       }, 300);
     }
   },

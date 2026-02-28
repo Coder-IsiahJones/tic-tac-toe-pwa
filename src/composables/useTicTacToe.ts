@@ -88,7 +88,10 @@ export function useTicTacToe() {
   }
 
   function undo(): void {
-    if (history.value.length <= 1) return;
+    if (history.value.length <= 1) {
+      return;
+    }
+
     history.value.pop();
     const prev = history.value[history.value.length - 1]!;
     board.value = [...prev.board];

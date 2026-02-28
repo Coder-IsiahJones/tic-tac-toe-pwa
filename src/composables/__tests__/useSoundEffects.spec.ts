@@ -16,7 +16,9 @@ describe('useSoundEffects', () => {
   });
 
   it('exposes playMove, playWin, playDraw functions', () => {
-    const { playMove, playWin, playDraw } = useSoundEffects(() => false);
+    const { playMove, playWin, playDraw } = useSoundEffects(() => {
+      return false;
+    });
 
     expect(typeof playMove).toBe('function');
     expect(typeof playWin).toBe('function');

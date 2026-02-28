@@ -7,12 +7,13 @@ import App from '../App.vue';
 
 let pinia: ReturnType<typeof createPinia>;
 
-const mountApp = () =>
-  mount(App, {
+const mountApp = () => {
+  return mount(App, {
     global: {
       plugins: [pinia],
     },
   });
+};
 
 describe('App', () => {
   beforeEach(() => {
@@ -67,9 +68,9 @@ describe('App', () => {
     expect(wrapper.text()).toContain("Player O's turn");
     await wrapper.find('[aria-label="Settings"]').trigger('click');
     await nextTick();
-    const newGameBtn = Array.from(document.querySelectorAll('button')).find(
-      (b) => b.textContent?.trim() === 'New game',
-    );
+    const newGameBtn = Array.from(document.querySelectorAll('button')).find((b) => {
+      return b.textContent?.trim() === 'New game';
+    });
     expect(newGameBtn).toBeDefined();
     await newGameBtn!.click();
     await nextTick();

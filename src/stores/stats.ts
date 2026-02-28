@@ -85,15 +85,24 @@ export const useStatsStore = defineStore('stats', () => {
     stats['vs-computer'] = { ...INITIAL_STATS };
   }
 
-  const totalGamesTwoPlayer = computed(() => totalGames('two-player'));
-  const totalGamesVsComputer = computed(() => totalGames('vs-computer'));
+  const totalGamesTwoPlayer = computed(() => {
+    return totalGames('two-player');
+  });
+
+  const totalGamesVsComputer = computed(() => {
+    return totalGames('vs-computer');
+  });
 
   watch(
-    () => ({
-      'two-player': { ...stats['two-player'] },
-      'vs-computer': { ...stats['vs-computer'] },
-    }),
-    (state) => saveStats(state as StatsState),
+    () => {
+      return {
+        'two-player': { ...stats['two-player'] },
+        'vs-computer': { ...stats['vs-computer'] },
+      };
+    },
+    (state) => {
+      return saveStats(state as StatsState);
+    },
     { deep: true },
   );
 
