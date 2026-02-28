@@ -1,0 +1,12 @@
+---
+description: Unit and E2E testing conventions (Vitest, Vue Test Utils, Playwright)
+globs: "**/*.spec.ts","**/*.spec.tsx","**/__tests__/**","e2e/**"
+alwaysApply: false
+---
+
+# Tests
+
+- **Unit (Vitest):** Use `describe`/`it`; mount with `@vue/test-utils` `mount()`. For components that use Pinia, create a fresh `createPinia()` and `setActivePinia(pinia)` in `beforeEach`, and pass `plugins: [pinia]` to `mount()`.
+- **Assertions:** Test behavior and user-visible outcomes (text, roles, visibility, clicks). Avoid asserting on implementation details (internal state, private functions).
+- **E2E (Playwright):** Run after `pnpm build`. Prefer stable selectors (roles, labels); avoid fragile class or DOM structure.
+- **Mocks:** Mock at boundaries (e.g. `localStorage`, sound, fetch). Do not mock Vue, Pinia, or component internals.

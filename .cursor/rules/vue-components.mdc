@@ -1,0 +1,15 @@
+---
+description: Vue 3 component patterns and conventions
+globs: "**/*.vue"
+alwaysApply: false
+---
+
+# Vue Components
+
+- Use **Composition API** with `<script setup lang="ts">` only.
+- **Props:** Type with `defineProps<{ ... }>()`; use `readonly` for array/object props when they are not mutated.
+- **Emits:** Type with `defineEmits<{ 'event-name': [payloadType] }>()` and call with `emit('event-name', payload)`.
+- **Expose:** Use `defineExpose({ ... })` only when a parent needs a ref (e.g. `focusFirstCell()`).
+- **Reactivity:** Use `storeToRefs()` when destructuring Pinia state in the script; use `ref`/`computed` for local state.
+- **Template:** Prefer one root element or a fragment; use ARIA where relevant (e.g. `role="grid"`, `aria-label`).
+- Keep components small; move logic to composables when script or template grows.
