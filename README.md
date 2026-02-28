@@ -1,73 +1,120 @@
-# tic tac toe
+# Tic Tac Toe
 
-This template should help get you started developing with Vue 3 in Vite.
+A modern Tic Tac Toe game built with Vue 3, featuring single-player vs. AI, local two-player, and a polished PWA-ready experience.
 
-## Recommended IDE Setup
+![Vue 3](https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vue.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript)
+![Vite](https://img.shields.io/badge/Vite-Beta-646CFF?logo=vite)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.0-38B2AC?logo=tailwindcss)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Features
 
-## Recommended Browser Setup
+- **Two game modes**
+  - **Two player** — Local multiplayer, take turns on the same device
+  - **vs. Computer** — Single player with configurable AI difficulty (easy, medium, hard)
+- **AI opponent** — Minimax-based algorithm; hard mode is unbeatable
+- **Undo moves** — Step back one (two-player) or two (vs. computer) moves
+- **Stats & scoreboard** — Per-mode win/draw tracking stored in localStorage
+- **Sound effects** — Move, win, and draw sounds (toggleable)
+- **Accessibility** — ARIA labels, keyboard focus, reduce motion option
+- **PWA** — Installable with offline support via Workbox
+- **Responsive** — Works on desktop, tablet, and mobile
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Tech Stack
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
+| Layer        | Stack                            |
+| ------------ | --------------------------------- |
+| Framework    | Vue 3 (Composition API)           |
+| Build        | Vite (beta)                      |
+| Language     | TypeScript                       |
+| Styling      | Tailwind CSS 4                   |
+| State        | Pinia                            |
+| UI components| PrimeVue                         |
+| Icons        | Lucide Vue                        |
+| PWA          | vite-plugin-pwa (Workbox)        |
+| Testing      | Vitest (unit), Playwright (e2e)  |
+| Linting      | ESLint, oxlint, oxfmt            |
 
 ## Project Setup
+
+**Node:** `^20.19.0 || >=22.12.0` (see `engines` in `package.json`)
 
 ```sh
 pnpm install
 ```
 
-### Compile and Hot-Reload for Development
+## Scripts
+
+| Command          | Description                                  |
+| ---------------- | -------------------------------------------- |
+| `pnpm dev`       | Start dev server with HMR                    |
+| `pnpm build`     | Type-check, compile, and minify for prod     |
+| `pnpm preview`   | Preview production build locally             |
+| `pnpm test:unit` | Run unit tests (Vitest)                      |
+| `pnpm test:e2e`  | Run end-to-end tests (Playwright)            |
+| `pnpm lint`      | Lint with oxlint + ESLint                    |
+| `pnpm format`    | Format with oxfmt                            |
+
+### E2E tests (Playwright)
 
 ```sh
-pnpm dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-pnpm build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-pnpm test:unit
-```
-
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
-
-```sh
-# Install browsers for the first run
+# Install browsers (first run only)
 npx playwright install
 
-# When testing on CI, must build the project first
+# Build before running e2e
 pnpm build
-
-# Runs the end-to-end tests
 pnpm test:e2e
-# Runs the tests only on Chromium
+
+# Run on Chromium only
 pnpm test:e2e --project=chromium
-# Runs the tests of a specific file
+
+# Run a specific file
 pnpm test:e2e tests/example.spec.ts
-# Runs the tests in debug mode
+
+# Debug mode
 pnpm test:e2e --debug
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## Project Structure
 
-```sh
-pnpm lint
 ```
+src/
+├── components/       # Vue components
+│   ├── GameBoard.vue
+│   ├── GameModeMenu.vue
+│   ├── GameOverModal.vue
+│   ├── GameScoreboard.vue
+│   └── GameStatus.vue
+├── composables/      # Shared logic
+│   ├── useSoundEffects.ts
+│   ├── useTicTacToe.ts      # Game state & rules
+│   └── useTicTacToeAI.ts    # Minimax AI
+├── stores/
+│   ├── preferences.ts       # Settings (sound, reduce motion, AI difficulty)
+│   └── stats.ts             # Win/draw stats per mode
+├── router/
+├── App.vue
+└── main.ts
+```
+
+## Configuration
+
+- **Vite:** [vite.config.ts](./vite.config.ts) — Plugins, aliases, PWA
+- **TypeScript:** [tsconfig.json](./tsconfig.json)
+- **Tailwind:** Uses `@tailwindcss/vite` (Tailwind v4)
+- **ESLint:** [eslint.config.ts](./eslint.config.ts)
+
+## IDE Setup
+
+**[VS Code](https://code.visualstudio.com/)** + [Vue (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) — disable Vetur if installed.
+
+### Browser DevTools
+
+- **Chrome/Edge/Brave:** [Vue DevTools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
+- **Firefox:** [Vue DevTools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
+
+---
+
+## License
+
+Private project. © 2025
