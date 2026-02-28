@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue'
 import GameBoard from './components/GameBoard.vue'
 import GameModeMenu from './components/GameModeMenu.vue'
-import Scoreboard from './components/Scoreboard.vue'
+import GameScoreboard from './components/GameScoreboard.vue'
 import GameStatus from './components/GameStatus.vue'
 import { getComputerMove } from './composables/useTicTacToeAI'
 import { useTicTacToe } from './composables/useTicTacToe'
@@ -35,14 +35,26 @@ function goToMenu(): void {
 
 // In vs-computer mode, play computer move after human (X) moves when it's O's turn
 watch(
-  [() => board.value, () => status.value, () => currentPlayer.value],
+  [
+    () => {
+      return board.value
+    },
+    () => {
+      return status.value
+    },
+    () => {
+      return currentPlayer.value
+    },
+  ],
   () => {
     if (mode.value !== 'vs-computer' || status.value !== 'playing' || currentPlayer.value !== 'O') {
       return
     }
     const computerIndex = getComputerMove([...board.value])
     if (computerIndex >= 0) {
-      setTimeout(() => play(computerIndex), 300)
+      setTimeout(() => {
+        return play(computerIndex)
+      }, 300)
     }
   },
   { flush: 'post' },
@@ -80,7 +92,12 @@ watch(
       >
         Back to menu
       </button>
-      <Scoreboard :wins-x="winsX" :wins-o="winsO" :game-mode="mode" @reset-scores="resetScores" />
+      <GameScoreboard
+        :wins-x="winsX"
+        :wins-o="winsO"
+        :game-mode="mode"
+        @reset-scores="resetScores"
+      />
     </header>
 
     <!-- Main: menu or game -->
