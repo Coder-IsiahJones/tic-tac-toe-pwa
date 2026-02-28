@@ -11,26 +11,22 @@ import { RotateCcw, Settings, X } from 'lucide-vue-next';
 import { getComputerMove } from './composables/useTicTacToeAI';
 import { useTicTacToe } from './composables/useTicTacToe';
 import { usePreferencesStore } from './stores/preferences';
+import { useStatsStore } from './stores/stats';
 import type { GameMode } from './components/GameModeMenu.vue';
 
 const preferences = usePreferencesStore();
+const statsStore = useStatsStore();
 const { reduceMotion } = storeToRefs(preferences);
 
 type Mode = 'menu' | GameMode;
 
 const mode = ref<Mode>('menu');
-const {
-  board,
-  currentPlayer,
-  status,
-  winningLine,
-  winsX,
-  winsO,
-  historyLength,
-  play,
-  undo,
-  reset,
-} = useTicTacToe();
+const { board, currentPlayer, status, winningLine, historyLength, play, undo, reset } =
+  useTicTacToe();
+
+const currentModeStats = computed(() =>
+  mode.value !== 'menu' ? statsStore.stats[mode.value] : null,
+);
 const boardRef = ref<InstanceType<typeof GameBoard> | null>(null);
 
 const canUndo = computed(() => {
@@ -86,6 +82,16 @@ onMounted(() => {
 onUnmounted(() => {
   document.removeEventListener('keydown', onControlsModalKeydown);
 });
+
+// Record game outcome to stats store when a game ends
+watch(
+  () => status.value,
+  (newStatus, oldStatus) => {
+    if (oldStatus === 'playing' && newStatus !== 'playing' && mode.value !== 'menu') {
+      statsStore.recordResult(mode.value, newStatus);
+    }
+  },
+);
 
 // Sync reduce motion preference to document for CSS
 watch(
@@ -159,7 +165,12 @@ watch(
       >
         Back to menu
       </button>
-      <GameScoreboard :wins-x="winsX" :wins-o="winsO" :game-mode="mode" />
+      <GameScoreboard
+        v-if="currentModeStats"
+        :wins-x="currentModeStats.winsX"
+        :wins-o="currentModeStats.winsO"
+        :game-mode="mode"
+      />
     </header>
 
     <!-- Main: menu or game -->
@@ -255,6 +266,91 @@ watch(
             </button>
           </div>
           <div class="flex flex-col gap-4">
+            <div
+              class="flex flex-col gap-3 rounded-xl bg-slate-700/40 px-4 py-3 border border-slate-600/40"
+              role="group"
+              aria-labelledby="stats-label"
+            >
+              <h3 id="stats-label" class="text-sm font-medium text-slate-200">Stats</h3>
+              <div class="grid grid-cols-2 gap-3" role="list" aria-label="Game statistics by mode">
+                <div
+                  class="flex flex-col items-center rounded-lg bg-slate-800/80 py-4 px-3 border border-slate-600/40"
+                  role="listitem"
+                  aria-label="Two player: {{ statsStore.totalGames('two-player') }} games"
+                >
+                  <span
+                    class="text-[10px] font-medium uppercase tracking-wider text-slate-500 mb-3"
+                  >
+                    Two player
+                  </span>
+                  <span class="text-2xl font-bold tabular-nums text-slate-200 mb-1">
+                    {{ statsStore.totalGames('two-player') }}
+                  </span>
+                  <span class="text-[10px] text-slate-500">games</span>
+                  <div
+                    class="flex gap-3 mt-3 pt-3 border-t border-slate-600/40 w-full justify-center"
+                  >
+                    <div class="flex flex-col items-center">
+                      <span class="text-[10px] text-amber-400/80">X</span>
+                      <span class="tabular-nums font-semibold text-amber-300">{{
+                        statsStore.stats['two-player'].winsX
+                      }}</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                      <span class="text-[10px] text-cyan-400/80">O</span>
+                      <span class="tabular-nums font-semibold text-cyan-300">{{
+                        statsStore.stats['two-player'].winsO
+                      }}</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] text-slate-500 mt-1"
+                    >{{ statsStore.stats['two-player'].draws }} draws</span
+                  >
+                </div>
+                <div
+                  class="flex flex-col items-center rounded-lg bg-slate-800/80 py-4 px-3 border border-slate-600/40"
+                  role="listitem"
+                  aria-label="vs. Computer: {{ statsStore.totalGames('vs-computer') }} games"
+                >
+                  <span
+                    class="text-[10px] font-medium uppercase tracking-wider text-slate-500 mb-3"
+                  >
+                    vs. Computer
+                  </span>
+                  <span class="text-2xl font-bold tabular-nums text-slate-200 mb-1">
+                    {{ statsStore.totalGames('vs-computer') }}
+                  </span>
+                  <span class="text-[10px] text-slate-500">games</span>
+                  <div
+                    class="flex gap-3 mt-3 pt-3 border-t border-slate-600/40 w-full justify-center"
+                  >
+                    <div class="flex flex-col items-center">
+                      <span class="text-[10px] text-amber-400/80">You</span>
+                      <span class="tabular-nums font-semibold text-amber-300">{{
+                        statsStore.stats['vs-computer'].winsX
+                      }}</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                      <span class="text-[10px] text-cyan-400/80">CPU</span>
+                      <span class="tabular-nums font-semibold text-cyan-300">{{
+                        statsStore.stats['vs-computer'].winsO
+                      }}</span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] text-slate-500 mt-1"
+                    >{{ statsStore.stats['vs-computer'].draws }} draws</span
+                  >
+                </div>
+              </div>
+              <button
+                type="button"
+                class="w-full px-4 py-2 text-sm font-medium text-slate-300 hover:text-slate-100 bg-slate-600/60 hover:bg-slate-600 border border-slate-500/40 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800"
+                aria-label="Reset all game statistics"
+                @click="statsStore.resetStats()"
+              >
+                Reset stats
+              </button>
+            </div>
             <div
               class="flex items-center justify-between gap-4 rounded-xl bg-slate-700/40 px-4 py-3 border border-slate-600/40"
               role="group"

@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest';
-import { nextTick } from 'vue';
 
 import { useTicTacToe } from '../composables/useTicTacToe';
 
@@ -92,45 +91,6 @@ describe('useTicTacToe', () => {
     reset();
     expect(board.value).toEqual(['', '', '', '', '', '', '', '', '']);
     expect(currentPlayer.value).toBe('X');
-  });
-
-  it('winsX increments when X wins', async () => {
-    const { winsX, play } = useTicTacToe();
-    expect(winsX.value).toBe(0);
-    play(0);
-    play(3);
-    play(1);
-    play(4);
-    play(2);
-    await nextTick();
-    expect(winsX.value).toBe(1);
-  });
-
-  it('winsO increments when O wins', async () => {
-    const { winsO, play } = useTicTacToe();
-    play(0);
-    play(4);
-    play(1);
-    play(6);
-    play(3);
-    play(2);
-    await nextTick();
-    expect(winsO.value).toBe(1);
-  });
-
-  it('neither winsX nor winsO increments on draw', () => {
-    const { winsX, winsO, play } = useTicTacToe();
-    play(0);
-    play(1);
-    play(2);
-    play(4);
-    play(3);
-    play(5);
-    play(7);
-    play(6);
-    play(8);
-    expect(winsX.value).toBe(0);
-    expect(winsO.value).toBe(0);
   });
 
   it('undo() reverts last move and restores current player', () => {
