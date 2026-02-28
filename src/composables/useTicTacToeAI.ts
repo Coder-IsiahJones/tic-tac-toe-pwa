@@ -1,3 +1,5 @@
+export type AIDifficulty = 'easy' | 'medium' | 'hard';
+
 const LINES: [number, number, number][] = [
   [0, 1, 2],
   [3, 4, 5],
@@ -28,23 +30,11 @@ function getWinner(board: string[]): 'X' | 'O' | 'draw' | null {
   return null;
 }
 
-/**
- * Returns the best move index for player O (computer) using minimax.
- * Assumes O is the maximizing player and X is the minimizing player.
- */
-export function getComputerMove(board: string[]): number {
-  const emptyIndices = board
-    .map((_, i) => {
-      return i;
-    })
-    .filter((i) => {
-      return board[i] === '';
-    });
+function getEmptyIndices(board: string[]): number[] {
+  return board.map((_, i) => i).filter((i) => board[i] === '');
+}
 
-  if (emptyIndices.length === 0) {
-    return -1;
-  }
-
+function getBestMoveMinimax(board: string[], emptyIndices: number[]): number {
   let bestScore = -Infinity;
   let bestMove = emptyIndices[0]!;
 
@@ -59,6 +49,32 @@ export function getComputerMove(board: string[]): number {
   }
 
   return bestMove;
+}
+
+/**
+ * Returns the move index for player O (computer) based on difficulty.
+ * - easy: random valid move
+ * - medium: 50% minimax, 50% random
+ * - hard: minimax (perfect play)
+ */
+export function getComputerMove(board: string[], difficulty: AIDifficulty = 'hard'): number {
+  const emptyIndices = getEmptyIndices(board);
+
+  if (emptyIndices.length === 0) {
+    return -1;
+  }
+
+  if (difficulty === 'easy') {
+    return emptyIndices[Math.floor(Math.random() * emptyIndices.length)]!;
+  }
+
+  if (difficulty === 'medium') {
+    return Math.random() < 0.5
+      ? getBestMoveMinimax(board, emptyIndices)
+      : emptyIndices[Math.floor(Math.random() * emptyIndices.length)]!;
+  }
+
+  return getBestMoveMinimax(board, emptyIndices);
 }
 
 function minimax(board: string[], isMaximizing: boolean): number {

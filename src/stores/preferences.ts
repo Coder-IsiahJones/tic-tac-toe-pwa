@@ -1,10 +1,13 @@
 import { defineStore } from 'pinia';
 import { ref, watch } from 'vue';
 
+import type { AIDifficulty } from '../composables/useTicTacToeAI';
+
 const STORAGE_KEY = 'tic-tac-toe-preferences';
 
 export interface PreferencesState {
   reduceMotion: boolean;
+  aiDifficulty: AIDifficulty;
 }
 
 function loadPreferences(): PreferencesState {
@@ -14,12 +17,13 @@ function loadPreferences(): PreferencesState {
       const parsed = JSON.parse(raw) as Partial<PreferencesState>;
       return {
         reduceMotion: parsed.reduceMotion ?? false,
+        aiDifficulty: parsed.aiDifficulty ?? 'medium',
       };
     }
   } catch {
     // ignore invalid or missing storage
   }
-  return { reduceMotion: false };
+  return { reduceMotion: false, aiDifficulty: 'medium' };
 }
 
 function savePreferences(state: PreferencesState): void {
@@ -33,14 +37,19 @@ function savePreferences(state: PreferencesState): void {
 export const usePreferencesStore = defineStore('preferences', () => {
   const stored = loadPreferences();
   const reduceMotion = ref(stored.reduceMotion);
+  const aiDifficulty = ref<AIDifficulty>(stored.aiDifficulty);
 
   function setReduceMotion(value: boolean): void {
     reduceMotion.value = value;
   }
 
+  function setAIDifficulty(value: AIDifficulty): void {
+    aiDifficulty.value = value;
+  }
+
   watch(
     () => {
-      return { reduceMotion: reduceMotion.value };
+      return { reduceMotion: reduceMotion.value, aiDifficulty: aiDifficulty.value };
     },
     (state) => {
       return savePreferences(state);
@@ -48,5 +57,5 @@ export const usePreferencesStore = defineStore('preferences', () => {
     { deep: true },
   );
 
-  return { reduceMotion, setReduceMotion };
+  return { reduceMotion, setReduceMotion, aiDifficulty, setAIDifficulty };
 });

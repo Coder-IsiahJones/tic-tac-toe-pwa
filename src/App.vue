@@ -16,7 +16,7 @@ import type { GameMode } from './components/GameModeMenu.vue';
 
 const preferences = usePreferencesStore();
 const statsStore = useStatsStore();
-const { reduceMotion } = storeToRefs(preferences);
+const { reduceMotion, aiDifficulty } = storeToRefs(preferences);
 
 type Mode = 'menu' | GameMode;
 
@@ -123,7 +123,7 @@ watch(
     if (mode.value !== 'vs-computer' || status.value !== 'playing' || currentPlayer.value !== 'O') {
       return;
     }
-    const computerIndex = getComputerMove([...board.value]);
+    const computerIndex = getComputerMove([...board.value], aiDifficulty.value);
     if (computerIndex >= 0) {
       setTimeout(() => {
         return play(computerIndex);
@@ -331,7 +331,7 @@ watch(
                       }}</span>
                     </div>
                     <div class="flex flex-col items-center">
-                      <span class="text-[10px] text-cyan-400/80">CPU</span>
+                      <span class="text-[10px] text-cyan-400/80">Computer</span>
                       <span class="tabular-nums font-semibold text-cyan-300">{{
                         statsStore.stats['vs-computer'].winsO
                       }}</span>
@@ -369,6 +369,29 @@ watch(
                 aria-label="Reduce motion"
                 input-id="reduce-motion-switch"
               />
+            </div>
+            <div
+              class="flex flex-col gap-3 rounded-xl bg-slate-700/40 px-4 py-3 border border-slate-600/40"
+              role="group"
+              aria-labelledby="computer-difficulty-label"
+            >
+              <label
+                id="computer-difficulty-label"
+                for="computer-difficulty-select"
+                class="text-sm font-medium text-slate-200"
+              >
+                Computer difficulty
+              </label>
+              <select
+                id="computer-difficulty-select"
+                v-model="aiDifficulty"
+                class="w-full rounded-lg bg-slate-800 border border-slate-600/40 px-3 py-2 text-sm text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-800"
+                aria-label="Computer difficulty for single player"
+              >
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
             </div>
             <div v-if="mode !== 'menu'" class="flex flex-col gap-3">
               <button
