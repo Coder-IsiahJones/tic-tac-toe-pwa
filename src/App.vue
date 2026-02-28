@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import GameBoard from './components/GameBoard.vue'
 import GameModeMenu from './components/GameModeMenu.vue'
+import GameOverModal from './components/GameOverModal.vue'
 import GameScoreboard from './components/GameScoreboard.vue'
 import GameStatus from './components/GameStatus.vue'
 import { getComputerMove } from './composables/useTicTacToeAI'
@@ -114,6 +115,12 @@ watch(
           :winning-line="winningLine"
           :is-draw="status === 'draw'"
           @cell-click="onCellClick"
+        />
+        <GameOverModal
+          v-if="status !== 'playing'"
+          :status="status"
+          :game-mode="mode"
+          @play-again="onRestart"
         />
       </template>
     </main>
