@@ -131,4 +131,43 @@ describe('useTicTacToe', () => {
     expect(winsX.value).toBe(0)
     expect(winsO.value).toBe(0)
   })
+
+  it('undo() reverts last move and restores current player', () => {
+    const { board, currentPlayer, play, undo, historyLength } = useTicTacToe()
+    play(0)
+    expect(board.value[0]).toBe('X')
+    expect(currentPlayer.value).toBe('O')
+    expect(historyLength.value).toBe(2)
+    undo()
+    expect(board.value[0]).toBe('')
+    expect(currentPlayer.value).toBe('X')
+    expect(historyLength.value).toBe(1)
+  })
+
+  it('undo() does nothing when only initial state in history', () => {
+    const { board, undo } = useTicTacToe()
+    undo()
+    expect(board.value).toEqual(['', '', '', '', '', '', '', '', ''])
+  })
+
+  it('undo() can revert multiple moves', () => {
+    const { board, currentPlayer, play, undo } = useTicTacToe()
+    play(0)
+    play(1)
+    undo()
+    expect(board.value[1]).toBe('')
+    expect(currentPlayer.value).toBe('O')
+    undo()
+    expect(board.value[0]).toBe('')
+    expect(currentPlayer.value).toBe('X')
+  })
+
+  it('reset() clears history', () => {
+    const { board, play, reset, historyLength } = useTicTacToe()
+    play(0)
+    play(1)
+    reset()
+    expect(board.value).toEqual(['', '', '', '', '', '', '', '', ''])
+    expect(historyLength.value).toBe(1)
+  })
 })

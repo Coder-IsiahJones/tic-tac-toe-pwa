@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 import GameBoard from './components/GameBoard.vue'
 import GameModeMenu from './components/GameModeMenu.vue'
 import GameOverModal from './components/GameOverModal.vue'
 import GameScoreboard from './components/GameScoreboard.vue'
 import GameStatus from './components/GameStatus.vue'
+import { RotateCcw } from 'lucide-vue-next'
 import { getComputerMove } from './composables/useTicTacToeAI'
 import { useTicTacToe } from './composables/useTicTacToe'
 import type { GameMode } from './components/GameModeMenu.vue'
@@ -12,8 +13,25 @@ import type { GameMode } from './components/GameModeMenu.vue'
 type Mode = 'menu' | GameMode
 
 const mode = ref<Mode>('menu')
-const { board, currentPlayer, status, winningLine, winsX, winsO, play, reset } = useTicTacToe()
+const {
+  board,
+  currentPlayer,
+  status,
+  winningLine,
+  winsX,
+  winsO,
+  historyLength,
+  play,
+  undo,
+  reset,
+} = useTicTacToe()
 const boardRef = ref<InstanceType<typeof GameBoard> | null>(null)
+
+const canUndo = computed(() => {
+  if (mode.value === 'two-player') return historyLength.value > 1
+  if (mode.value === 'vs-computer') return historyLength.value > 2
+  return false
+})
 
 function onSelectMode(selected: GameMode): void {
   mode.value = selected
@@ -27,6 +45,15 @@ function onCellClick(index: number): void {
 function onRestart(): void {
   reset()
   boardRef.value?.focusFirstCell()
+}
+
+function onUndo(): void {
+  if (mode.value === 'vs-computer') {
+    undo()
+    undo()
+  } else {
+    undo()
+  }
 }
 
 function goToMenu(): void {
@@ -116,13 +143,24 @@ watch(
           :is-draw="status === 'draw'"
           @cell-click="onCellClick"
         />
-        <button
-          type="button"
-          class="px-6 py-3 rounded-xl font-semibold text-slate-100 bg-linear-to-r from-slate-600 to-slate-700 hover:from-slate-500 hover:to-slate-600 border border-slate-500/50 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-          @click="onRestart"
-        >
-          {{ status === 'playing' ? 'New game' : 'Play again' }}
-        </button>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            v-if="status === 'playing' && canUndo"
+            type="button"
+            class="p-3 rounded-xl text-slate-200 bg-slate-700/80 hover:bg-slate-600/80 border border-slate-500/50 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+            aria-label="Undo"
+            @click="onUndo"
+          >
+            <RotateCcw :size="24" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            class="px-6 py-3 rounded-xl font-semibold text-slate-100 bg-linear-to-r from-slate-600 to-slate-700 hover:from-slate-500 hover:to-slate-600 border border-slate-500/50 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+            @click="onRestart"
+          >
+            {{ status === 'playing' ? 'New game' : 'Play again' }}
+          </button>
+        </div>
         <GameOverModal
           v-if="status !== 'playing'"
           :status="status"

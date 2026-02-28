@@ -14,11 +14,18 @@ const LINES: [number, number, number][] = [
 export type Player = 'X' | 'O'
 export type GameStatus = 'playing' | Player | 'draw'
 
+type HistoryEntry = { board: string[]; currentPlayer: Player }
+
+function initialEntry(): HistoryEntry {
+  return { board: Array(9).fill(''), currentPlayer: 'X' }
+}
+
 export function useTicTacToe() {
   const board = ref<string[]>(Array(9).fill(''))
   const currentPlayer = ref<Player>('X')
   const winsX = ref(0)
   const winsO = ref(0)
+  const history = ref<HistoryEntry[]>([initialEntry()])
 
   const winner = computed<Player | 'draw' | null>(() => {
     for (const [a, b, c] of LINES) {
@@ -84,11 +91,26 @@ export function useTicTacToe() {
 
     board.value[index] = currentPlayer.value
     currentPlayer.value = currentPlayer.value === 'X' ? 'O' : 'X'
+    history.value.push({
+      board: [...board.value],
+      currentPlayer: currentPlayer.value,
+    })
   }
+
+  function undo(): void {
+    if (history.value.length <= 1) return
+    history.value.pop()
+    const prev = history.value[history.value.length - 1]!
+    board.value = [...prev.board]
+    currentPlayer.value = prev.currentPlayer
+  }
+
+  const historyLength = computed(() => history.value.length)
 
   function reset(): void {
     board.value = Array(9).fill('')
     currentPlayer.value = 'X'
+    history.value = [initialEntry()]
   }
 
   return {
@@ -99,7 +121,9 @@ export function useTicTacToe() {
     status,
     winsX,
     winsO,
+    historyLength,
     play,
+    undo,
     reset,
   }
 }

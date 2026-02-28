@@ -50,7 +50,7 @@ describe('App', () => {
     expect(firstCell).toBeDefined()
     await firstCell!.trigger('click')
     expect(wrapper.text()).toContain("Player O's turn")
-    const newGameBtn = wrapper.find('main').findAll('button')[0]
+    const newGameBtn = wrapper.findAll('button').find((b) => b.text() === 'New game')
     expect(newGameBtn).toBeDefined()
     await newGameBtn!.trigger('click')
     expect(wrapper.text()).toContain("Player X's turn")
