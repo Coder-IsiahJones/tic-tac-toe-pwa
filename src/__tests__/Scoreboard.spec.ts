@@ -31,7 +31,9 @@ describe('GameScoreboard', () => {
     const wrapper = mount(GameScoreboard, {
       props: { winsX: 1, winsO: 0, gameMode: 'two-player' },
     })
-    const resetBtn = wrapper.findAll('button').find((b) => {return b.text() === 'Reset'})
+    const resetBtn = wrapper.findAll('button').find((b) => {
+      return b.text() === 'Reset'
+    })
     expect(resetBtn).toBeDefined()
     await resetBtn!.trigger('click')
     expect(wrapper.emitted('reset-scores')).toHaveLength(1)
@@ -41,7 +43,9 @@ describe('GameScoreboard', () => {
     const wrapper = mount(GameScoreboard, {
       props: { winsX: 0, winsO: 0, gameMode: 'two-player' },
     })
-    const resetBtn = wrapper.findAll('button').find((b) => {return b.text() === 'Reset'})
+    const resetBtn = wrapper.findAll('button').find((b) => {
+      return b.text() === 'Reset'
+    })
     expect(resetBtn).toBeUndefined()
   })
 })
